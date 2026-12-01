@@ -15,8 +15,10 @@
   <meta name="apple-mobile-web-app-title" content="未读信号" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+  <!-- 页面目前只有纸面一种底色（css 里没有 prefers-color-scheme 分支），
+       dark 先对齐同一个值，避免深色系统下出现「暗顶栏 + 亮页面」；以后真做暗色主题只改这一行 -->
   <meta name="theme-color" content="#f2f2ef" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f2f2ef" media="(prefers-color-scheme: dark)" />
 
   <meta name="description" content="UNKNOWN-MESSAGE · 未读信号" />
 
