@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.View;
+import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
@@ -123,8 +124,9 @@ public class MainActivity extends Activity {
         web.loadUrl(START_URL);
     }
 
-    /** 页面只调一个方法：把 base64 的 PNG 交给系统「保存到」。 */
-    private class Bridge {
+    /** 页面只调一个方法：把 base64 的 PNG 交给系统「保存到」。
+     *  类必须是 public：addJavascriptInterface 靠反射找方法，非公开类在部分 ROM 上会找不到。 */
+    public class Bridge {
         @JavascriptInterface
         public void saveImage(final String name, final String mime, final String base64) {
             runOnUiThread(new Runnable() {
