@@ -175,8 +175,8 @@ if (!appleHref) {
     var png = fs.readFileSync(path.join(ROOT, appleHref.replace(/^\.\//, '')));
     var isPng = png.slice(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
     if (!isPng) problems.push('apple-touch-icon 不是 PNG：' + appleHref);
-    else if (png[25] !== 2) {
-      problems.push('apple-touch-icon 必须是真彩无 alpha 的 PNG（色型 2），当前色型 ' + png[25]);
+    else if (png[25] !== 0 && png[25] !== 2) {
+      problems.push('apple-touch-icon 必须是不带 alpha 的 PNG（色型 0 灰度 / 2 真彩），当前色型 ' + png[25]);
     }
     var pngSize = png.readUInt32BE(16) + 'x' + png.readUInt32BE(20);
     if (pngSize !== '180x180') problems.push('apple-touch-icon 尺寸应为 180x180，当前 ' + pngSize);
