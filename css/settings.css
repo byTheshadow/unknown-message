@@ -143,6 +143,18 @@
   color: var(--ink-muted);
 }
 
+/* 设置页顶栏只有这一行字，跟着其它 kicker 走 8px 会显得空：
+ * 只在这里放大，不动 .settings-intro / .section-heading / .dialog-header 那些 8px。 */
+.settings-brand span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.settings-index {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
 .settings-intro {
   padding: 54px 4px 36px;
 }
