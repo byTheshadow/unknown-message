@@ -26,6 +26,7 @@ var PRECACHE = [
   './js/settings.js',
   './js/data/cards.js',
   './js/utils/storage.js',
+  './js/pwa.js',
 
   './assets/phone.svg',
 
