@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var CACHE = 'unknown-message-v3-20261201';
+var CACHE = 'unknown-message-v4-20261201';
 
 /* 模块脚本是按需 import 的：5 个 js 漏一个就白屏，
  * 所以这里必须是页面运行所需的完整清单，而不是「首页看得见的那些」。 */

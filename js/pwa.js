@@ -7,6 +7,10 @@
 
   if (!('serviceWorker' in navigator)) return;
 
+  /* 原生壳（android/）里不注册 SW：资产已经打进包里，
+   * 注册只会让升级后继续吃旧缓存。壳会注入这个桥接对象。 */
+  if (window.UnknownMessageAndroid) return;
+
   /* file:// 下模块脚本已被 CORS 拦死，注册也没意义，直接返回 */
   var protocol = location.protocol;
   if (protocol !== 'http:' && protocol !== 'https:') return;
